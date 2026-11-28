@@ -1,0 +1,4 @@
+Source: https://github.com/openJiuwen-ai/jiuwenswarm/tree/v0.2.7/jiuwenswarm/channels/web/frontend
+Tag: v0.2.7
+Checked-out commit: 2aa7fea7e55fbe1edaae0d468ef666b088c76fa9
+Build command: npm ci --ignore-scripts --no-audit --no-fund; npm run build --ignore-scripts

@@ -1,0 +1,12 @@
+skills:
+  - name: web-search
+    source: local
+    required: true
+    purpose: Shared live-search and evidence-handling method.
+tools:
+  - name: research_search
+    required: true
+    purpose: Search public web sources within the shared run budget.
+  - name: research_read
+    required: true
+    purpose: Read bounded public pages and return excerpts.
