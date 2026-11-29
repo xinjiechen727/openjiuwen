@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-11-29 — V0.1 core freeze acceptance
+
+- User-confirmed native WorkSwarm Team run `a1f4c9e2-7b3d-4e5f-9c8a-2d6b7e1f3a90`: two tasks completed; both real members searched, read sources, and returned receipts; Leader saved the six-product report and the native Team was cleaned successfully.
+- Verified run evidence: 4 Serper searches, 6 native page reads, 26 evidence rows, two `completed` task events, two successful member shutdowns, and a successful `clean_team` result. The user reviewed the report and confirmed the card, view, download, and refreshed history flow.
+- Runtime audit for Session `web_1a223472961_799b18fca760` contains 30 logical MaaS model calls (29 with Provider usage, 1 `unknown_usage`) and the Team cleanup audit. The active security audit retains real denials for unlisted `list_files`/`grep` calls; no arguments are logged.
+- Existing Case A Single Agent and Case C migration evidence were reviewed without rerunning either case. No product code or Runtime architecture was changed.
+- Regression: 26 unit tests and smoke test pass. V0.1 core architecture is frozen; deeper report/search-quality enhancements are deferred to V0.2.
+
 ## Unreleased — Team iteration and dispatch correction (2026-11-29)
 
 - Updated the existing `competitor-research` Swarm Skill to create and assign both independent native tasks before waiting; clarified event-driven receipt handling, bounded research, and preservation of the user's product/audience/job scope.

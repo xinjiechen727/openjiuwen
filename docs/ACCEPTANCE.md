@@ -396,3 +396,33 @@ No model change or credential change was made. The user-maintained `.env` was no
 - Corrected run report: `artifacts/a1f4c8e2-7b3d-4c9a-8e5f-2d6b9c0a4e71/final_report.md`; view `http://127.0.0.1:5174/research-reports/a1f4c8e2-7b3d-4c9a-8e5f-2d6b9c0a4e71`; download `http://127.0.0.1:5174/research-reports/a1f4c8e2-7b3d-4c9a-8e5f-2d6b9c0a4e71/download`.
 - Previous off-scope artifact `artifacts/7c1f4a2e-9b3d-4c8e-8a51-2f6d0e9b4c17/final_report.md` was not deleted or counted as a successful case.
 - Browser control remained unavailable in this environment; no browser-rendering or click-download claim is made by this Team runtime acceptance.
+
+## 2026-11-29 V0.1 final freeze acceptance (latest)
+
+This section supersedes earlier browser, Team-cleanup, and release-gate snapshots above. No new MaaS or search calls were made for this verification. The project code and Runtime architecture were not changed.
+
+| Item | Status | Evidence |
+|---|---|---|
+| User-tested WorkSwarm Team Mode | PASS | The user reports successful native Team execution, two task dispatches, two members' online research and receipts, Leader aggregation, report save, and Team cleanup. Session `web_1a223472961_799b18fca760`; Team `jiuwen_team_web_1a223472961_799b18fca760`; report Run ID `a1f4c9e2-7b3d-4e5f-9c8a-2d6b7e1f3a90`. |
+| Leader dispatch and member completion | PASS | Native `team.task.completed` events show `direct-competitors` and `substitutes-workarounds` completed. Direct and Alternative each made 2 research searches, 3 Reader calls, and a successful `send_message` receipt. Both members have successful `shutdown_member` results. |
+| Serper, Reader, and evidence | PASS | Session history records 4 native research search calls and 6 native Reader calls. `research_dataset.json` contains 26 evidence rows. The saved report cites 6 source URLs; the user reports they are official product pages. Search and read budgets were 4/6 and 6/6. |
+| Leader report save and content | PASS | `research_save_report` returned a saved result for `artifacts/a1f4c9e2-7b3d-4e5f-9c8a-2d6b7e1f3a90/final_report.md`. The report contains a 6-row, 8-column competitor matrix and the five-stage validation plan described by the user. The user checked the report body against the Agent final response. |
+| Native Team shutdown and `clean_team` | PASS | Session history records 2 successful member shutdowns and `clean_team: success=true`; `.workswarm/logs/security_audit.jsonl` has a `native_clean_team` record for this Team with no error. Both task completion and cleanup occurred after saving the report. |
+| Latest runtime security policy | PASS | The target Session has 30 logical model-client audit records (29 with Provider usage and 1 `unknown_usage`) and a Team cleanup audit record, confirming the runtime instrumentation was active. The live security audit also retains deny decisions for unlisted `list_files` (2) and `grep` (1) calls, plus an unlisted file-send call from an earlier Team session. The 26-test suite includes blocked dispatch before executor/subprocess entry and verifies denial logs omit arguments. |
+| MaaS usage audit | PASS (unknown explicitly marked) | Model audit records use provider `OpenAI` and model `deepseek-v4.1-flash-1017`; 29 of the 30 target Session calls contain Provider usage, one has no usage and remains `unknown_usage`. These are logical SDK calls, not a billed HTTP-attempt count. |
+| Case A Single Agent evidence | PASS (existing run; not repeated) | Prior accepted artifact `artifacts/a2259637-3051-4bc5-aa99-e1a22d73365a/final_report.md`; saved budget is 2 searches/6 page reads. Existing Case A acceptance evidence remains in force. |
+| Case C plant-care migration | PASS (existing run; not repeated) | Prior accepted artifact `artifacts/00dffd39-61fb-4839-9089-33190398938b/final_report.md`; saved budget is 4 searches/6 page reads. Existing migration acceptance evidence remains in force. |
+| Report card, view, browser download, and refreshed history | PASS (user-reported) | The user explicitly confirms all four browser actions passed for the Team run. Independent local API integration check also returned HTTP 200 for view and download, correct 5173 CORS, and downloaded bytes identical to the saved `final_report.md`. No browser screenshot or independent CUA capture is claimed. |
+| Regression | PASS | `.venv\\Scripts\\python.exe -m unittest discover -s tests -q`: 26 tests passed. `scripts\\smoke_test.py`: PASS. |
+| Temporary-file/log cleanup | BLOCKED | The local execution policy rejected both recursive cleanup and a narrowly targeted file deletion before either executed. No formal reports, Session history, evidence, or audit files were deleted. Generated `official-wheel-check`, `build`, egg-info, Python cache, smoke-test output, and verbose WorkSwarm traces/logs remain local and ignored by Git. |
+| V0.1 core freeze and delivery review | PASS | The user-directed core architecture is frozen. Case A/C evidence was reused; no model/search tasks were repeated and no new code module or product feature was added. Non-blocking report-depth, coverage, and UX improvements are deferred to V0.2. This is a freeze/review decision, not a GitHub Release or version tag. |
+
+### Run identities and preserved evidence
+
+- Leader: `jiuwen_team_web_1a223472961_799b18fca760_team_leader`
+- Direct Researcher: `jiuwen_team_web_1a223472961_799b18fca760_direct_researcher`
+- Alternative Researcher: `jiuwen_team_web_1a223472961_799b18fca760_alternative_researcher`
+- Native tasks: `direct-competitors`, `substitutes-workarounds`
+- Preserved report and evidence: `artifacts/a1f4c9e2-7b3d-4e5f-9c8a-2d6b7e1f3a90/{final_report.md,research_dataset.json,budget.json}`
+- Preserved Session events and member/task receipts: `.workswarm/agent/sessions/web_1a223472961_799b18fca760/history.jsonl` and the matching `.workswarm/.agent_teams/` Session records.
+- Preserved compact runtime audits: `.workswarm/logs/model_usage.jsonl`, `.workswarm/logs/security_audit.jsonl`.

@@ -15,11 +15,11 @@ Includes project Python code, tests, scripts, customized WorkSwarm frontend sour
 | `.workswarm/agent/workspace/skills/competitor-research/templates/report-outline.md` | `6f9823639739090dc18b4b98789b1aa55e221353e8110622d66505617f9da84d` |
 | `.workswarm/agent/workspace/skills/competitor-research/workflow.md` | `3c4c31e12af83152583f6fd963a186997bfdb350126e54eb861767da00a7c9b2` |
 | `.workswarm/config/config.yaml` | `f593ab16a64faccdd5793825da49696f7b55b817b95861c07b46cb2981829447` |
-| `CHANGELOG.md` | `57859280d354cf1f3fdbecdd7fbc6acd01c343ca883584a3efc1c44e474bdf31` |
-| `docs/ACCEPTANCE.md` | `8073bec33729a55195cc34a0f9cd2277c06cdb3605a51c1f439b570c9456c3f5` |
+| `CHANGELOG.md` | `c42af24502fffd7419a182f3d1a565983a66120c69ea7931e1ad445594dc0f37` |
+| `docs/ACCEPTANCE.md` | `7e294f0ae963170e0f5f0f23c4392b265eddea0377cdad4c3a62e87b2c234156` |
 | `docs/ARCHITECTURE.md` | `dd9e0a631f7f17738b2397c3e3a5bb5636f8908733cd237a556a0aaadc67916d` |
 | `docs/COMPATIBILITY.md` | `265f2798e0c71a9eeab4bdcf467e61003923bd587e067d188e6f70e20ada8e76` |
-| `docs/SECURITY_AND_LIFECYCLE.md` | `2a526247beebeca487cf2b031e7fbe2797954dcc14f7e183100b233e4406704d` |
+| `docs/SECURITY_AND_LIFECYCLE.md` | `6dd9d4833711efd689680137c570d66e036394a8b19ab6e0e0ed72667e8519fd` |
 | `frontend/workswarm-v0.2.7/index.html` | `b57819dbc33a931b2dc81803dd5c7fea009543345db873dbec587d79e811961d` |
 | `frontend/workswarm-v0.2.7/package-lock.json` | `552736348a61e3d653afd4036949745d525970079efb081b45eb42590782182c` |
 | `frontend/workswarm-v0.2.7/package.json` | `0e3ac7483d446a719a00a71c3a3521cbc14fe023dea14f502d4e592c99ec7a85` |
@@ -1018,7 +1018,7 @@ Includes project Python code, tests, scripts, customized WorkSwarm frontend sour
 | `frontend/workswarm-v0.2.7/tailwind.config.js` | `57194e7e94e5fb3d9edc022c78959465e71ab4c24945d3f75ed688ead0f02929` |
 | `frontend/workswarm-v0.2.7/vite.config.ts` | `cfabd58b25a3189afdd430fb941033a318aa9915b83197d907becfaf945d7f49` |
 | `pyproject.toml` | `672d0eb2304b80eea33457f1fcd74facc8adaf32baf635af5fe0d876fe1ad358` |
-| `README.md` | `05d9d1d6138f477280060e201563a589d8ef114a2280c77c0db9bf8f440976e3` |
+| `README.md` | `0f9bf848a466dbf01dedb6dc38c67a7e707ce1dca050cdb8737329509011312d` |
 | `requirements.txt` | `4940a20b24bbfbe7933791cc8c512024eab023616421b453bd69b004807c0262` |
 | `research/__init__.py` | `0458b2319d9c68c75ed3e25ace97e86bfa39b6b010f5987666888455158f9097` |
 | `research/budget.py` | `aba02e627687aae8f1704171212f7c31c9f6a9cab7a9a7150cc3e3f6af99d555` |

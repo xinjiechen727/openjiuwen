@@ -14,7 +14,7 @@ The installed openJiuwen `CleanTeamTool` calls native `Team.clean_team()` withou
 
 For abnormal invoke/stream termination or consumer cancellation, the extension uses the installed public `TeamAgent.destroy_team(force=True)` facade. WorkSwarm's installed `TeamManager.cleanup_all()`, `cancel_all_stream_tasks()`, and `stop_all_paused_session_runtimes()` are called before the installed `AgentWebSocketServer.stop()` during graceful server shutdown. The cleanup is idempotent at the extension boundary and residual manager entries are recorded. A forced process kill or power loss cannot run Python shutdown hooks; this mechanism covers graceful application shutdown only.
 
-The historical Case B Team was created with the former persistent lifecycle and is intentionally retained with its reports and event records. The new temporary lifecycle and cleanup hook have offline Fake Manager coverage, but no real Team run has yet produced a `clean_team` success record after this change. Do not treat code/configuration as runtime acceptance until the existing service is restarted and a future authorized Team run is available.
+The historical Case B Team created with the former persistent lifecycle remains retained with its reports and event records. A later real Team run (`jiuwen_team_web_1a223472961_799b18fca760`) used the temporary lifecycle: both members shut down, both native tasks completed, and `clean_team` returned success. The result is present in the Session history and `.workswarm/logs/security_audit.jsonl`. The same runtime audit contains real deny decisions for unlisted `list_files` and `grep` calls in an earlier Session; rejected arguments are not recorded. Fake Model/SDK boundary tests also confirm disallowed dispatch is blocked before the underlying executor and subprocess entrypoint.
 
 ## MaaS call and usage audit
 
@@ -36,4 +36,4 @@ Browser automation was not available in this run. Do not mark this checklist PAS
 6. Refresh and reopen the sessions/reports; confirm history is still available.
 7. Confirm no blocking JavaScript errors, CORS/path/404/500 errors, or visible credentials.
 
-Record: `NOT_TESTED` until the user completes these browser steps or a supported browser-control host is available. Attach screenshots only after actual browser interaction.
+2026-11-29 user-reported manual acceptance: Team Mode and its report card, report view, browser download, and refreshed historical Session recovery all passed for Run `a1f4c9e2-7b3d-4e5f-9c8a-2d6b7e1f3a90`. This is human-reported browser evidence; this environment did not capture a screenshot or independently automate the browser. Exact-run report API checks returned 200 and the download matched the saved Markdown bytes.
