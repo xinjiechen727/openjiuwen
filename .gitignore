@@ -19,3 +19,4 @@ build/
 dist/
 *.egg-info/
 official-wheel-check/
+*.zip
