@@ -15,6 +15,8 @@
 
 ## 环境要求
 
+客户安装、API 配置和使用步骤见 [CUSTOMER_GUIDE.md](CUSTOMER_GUIDE.md)。
+
 - Windows 10/11 与 PowerShell
 - Git
 - Python 3.12（支持范围见 `pyproject.toml`）
